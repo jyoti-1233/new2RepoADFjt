@@ -1,0 +1,16 @@
+{
+	"name": "new2AdfJt",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "a141d47e-6f25-4b9c-8640-0d0105b4574f",
+		"tenantId": "459fb67e-2334-4a5c-8722-c42eb8975f45"
+	}
+}
