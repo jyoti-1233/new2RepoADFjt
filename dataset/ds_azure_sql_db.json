@@ -5,22 +5,10 @@
 			"referenceName": "ls_Azuredb_dynamic",
 			"type": "LinkedServiceReference"
 		},
-		"parameters": {
-			"schema": {
-				"type": "string"
-			},
-			"table": {
-				"type": "string"
-			}
-		},
 		"annotations": [],
 		"type": "AzureSqlTable",
 		"schema": [],
 		"typeProperties": {
-			"schema": {
-				"value": "@dataset().schema",
-				"type": "Expression"
-			},
 			"table": {
 				"value": "@dataset().table",
 				"type": "Expression"
