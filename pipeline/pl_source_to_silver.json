@@ -32,7 +32,6 @@
 						"referenceName": "ds_azure_sql_db",
 						"type": "DatasetReference",
 						"parameters": {
-							"schema": "test",
 							"table": "test"
 						}
 					},
@@ -56,7 +55,8 @@
 		],
 		"parameters": {
 			"source_system": {
-				"type": "string"
+				"type": "string",
+				"defaultValue": "neon_postgres"
 			}
 		},
 		"annotations": []
