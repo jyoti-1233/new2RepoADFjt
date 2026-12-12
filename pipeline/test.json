@@ -55,7 +55,8 @@
 						"type": "DatasetReference",
 						"parameters": {
 							"container": "landing",
-							"folder": "test"
+							"folder": "test",
+							"filename": "testfile"
 						}
 					}
 				]
