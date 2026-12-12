@@ -48,7 +48,12 @@
 				"outputs": [
 					{
 						"referenceName": "ds_Parquet1",
-						"type": "DatasetReference"
+						"type": "DatasetReference",
+						"parameters": {
+							"container": "landing",
+							"folder": "test",
+							"fs": "caresyncprojectbeli"
+						}
 					}
 				]
 			}
