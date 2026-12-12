@@ -44,13 +44,7 @@
 				"state": "Inactive",
 				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [],
-				"userProperties": [],
-				"typeProperties": {
-					"items": {
-						"value": "@activity('read_source_table_list').output.value",
-						"type": "Expression"
-					}
-				}
+				"userProperties": []
 			}
 		],
 		"parameters": {
