@@ -42,7 +42,11 @@
 				"inputs": [
 					{
 						"referenceName": "ds_dynamic_postgres",
-						"type": "DatasetReference"
+						"type": "DatasetReference",
+						"parameters": {
+							"Schema": "test",
+							"Table": "teste"
+						}
 					}
 				],
 				"outputs": [
