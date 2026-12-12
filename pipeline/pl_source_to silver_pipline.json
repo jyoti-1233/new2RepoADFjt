@@ -81,7 +81,7 @@
 					"source": {
 						"type": "PostgreSqlV2Source",
 						"query": {
-							"value": "select * from public.@{activity('read_table_deatils').output.source_table_name}",
+							"value": "@concat(\n    'SELECT * FROM public.',\n    activity('read_table_deatils').output.firstRow.source_table_name\n)",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00"
