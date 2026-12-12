@@ -11,9 +11,6 @@
 			},
 			"folder": {
 				"type": "string"
-			},
-			"fs": {
-				"type": "string"
 			}
 		},
 		"annotations": [],
@@ -21,16 +18,12 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
-				"fileName": {
+				"folderPath": {
 					"value": "@dataset().folder",
 					"type": "Expression"
 				},
-				"folderPath": {
-					"value": "@dataset().container",
-					"type": "Expression"
-				},
 				"fileSystem": {
-					"value": "@dataset().fs",
+					"value": "@concat('caresyncprojectbeli/', dataset().container)",
 					"type": "Expression"
 				}
 			},
