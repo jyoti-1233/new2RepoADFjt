@@ -32,7 +32,7 @@
 							"table": "test"
 						}
 					},
-					"firstRowOnly": false
+					"firstRowOnly": true
 				}
 			}
 		],
