@@ -104,7 +104,7 @@
 							"userProperties": [],
 							"typeProperties": {
 								"notebookPath": {
-									"value": "/caresynv-repo/dataricksproj2jt/gold/NB_{item().gold_table_name}",
+									"value": "/caresynv-repo/dataricksproj2jt/gold/NB_@{item().gold_table_name}",
 									"type": "Expression"
 								}
 							},
