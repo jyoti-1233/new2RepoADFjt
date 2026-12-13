@@ -194,7 +194,25 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"notebookPath": "/caresynv-repo/dataricksproj2jt/Bronze_to_Silver"
+					"notebookPath": "/caresynv-repo/dataricksproj2jt/Bronze_to_Silver",
+					"baseParameters": {
+						"landing_timestamp": {
+							"value": "@variables('start_time')",
+							"type": "Expression"
+						},
+						"load_type": {
+							"value": "@activity('read_table_deatils').output.firstRow.load_type",
+							"type": "Expression"
+						},
+						"merge_keys": {
+							"value": "@activity('read_table_deatils').output.firstRow.merge_keys",
+							"type": "Expression"
+						},
+						"table_name": {
+							"value": "@activity('read_table_deatils').output.firstRow.silver_table_name",
+							"type": "Expression"
+						}
+					}
 				},
 				"linkedServiceName": {
 					"referenceName": "AzureDatabricks1",
