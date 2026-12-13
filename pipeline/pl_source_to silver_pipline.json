@@ -354,6 +354,8 @@
 								{
 									"name": "ingest csv from Source to landing",
 									"type": "Copy",
+									"state": "Inactive",
+									"onInactiveMarkAs": "Succeeded",
 									"dependsOn": [],
 									"policy": {
 										"timeout": "0.12:00:00",
