@@ -220,7 +220,7 @@
 				}
 			},
 			{
-				"name": "Update audit  Success",
+				"name": "update_SUCCESS",
 				"type": "Script",
 				"dependsOn": [
 					{
@@ -247,7 +247,7 @@
 						{
 							"type": "Query",
 							"text": {
-								"value": "INSERT INTO [ctrl].[audit_log]\n(\n    adf_run_id,\n    table_id,\n    stage,\n    status,\n    start_time\n)\nVALUES\n(   '@{pipeline().parameters.pipline_run_id}',\n    @{item().table_id},\n    'source_to_silver',\n    'FAILED',\n    SYSDATETIME()\n);",
+								"value": "INSERT INTO [ctrl].[audit_log]\n(\n    adf_run_id,\n    table_id,\n    stage,\n    status,\n    start_time\n)\nVALUES\n(\n    '@{pipeline().parameters.Master_run_id}',\n    @{item().table_id},\n    'source_to_silver',\n    'FAILED',\n    SYSDATETIME()\n);",
 								"type": "Expression"
 							}
 						}
@@ -258,6 +258,9 @@
 		],
 		"parameters": {
 			"table_id": {
+				"type": "string"
+			},
+			"Master_run_id": {
 				"type": "string"
 			}
 		},
