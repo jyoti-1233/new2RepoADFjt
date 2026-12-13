@@ -164,10 +164,37 @@
 							"type": "Expression"
 						},
 						"source_file_format": {
-							"value": "@activity('read_table_deatils').output.firstRow.source_file_format",
+							"value": "@if(empty(activity('read_table_deatils').output.firstRow.source_file_format), '', activity('read_table_deatils').output.firstRow.source_file_format)\n\n",
 							"type": "Expression"
 						}
 					}
+				},
+				"linkedServiceName": {
+					"referenceName": "AzureDatabricks1",
+					"type": "LinkedServiceReference"
+				}
+			},
+			{
+				"name": "bronze to silver",
+				"type": "DatabricksNotebook",
+				"dependsOn": [
+					{
+						"activity": "landing to Bronze",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"notebookPath": "/caresynv-repo/dataricksproj2jt/Bronze_to_Silver"
 				},
 				"linkedServiceName": {
 					"referenceName": "AzureDatabricks1",
