@@ -52,7 +52,7 @@
 						"value": "@activity('read source tables list').output.value",
 						"type": "Expression"
 					},
-					"isSequential": false,
+					"isSequential": true,
 					"activities": [
 						{
 							"name": "ingest from source to silver",
