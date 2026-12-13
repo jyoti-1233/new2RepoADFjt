@@ -354,8 +354,6 @@
 								{
 									"name": "ingest csv from Source to landing",
 									"type": "Copy",
-									"state": "Inactive",
-									"onInactiveMarkAs": "Succeeded",
 									"dependsOn": [],
 									"policy": {
 										"timeout": "0.12:00:00",
@@ -370,7 +368,12 @@
 											"type": "BinarySource",
 											"storeSettings": {
 												"type": "AzureBlobFSReadSettings",
-												"recursive": true
+												"recursive": true,
+												"modifiedDatetimeStart": {
+													"value": "@variables('watermark')",
+													"type": "Expression"
+												},
+												"deleteFilesAfterCompletion": false
 											},
 											"formatSettings": {
 												"type": "BinaryReadSettings"
@@ -383,7 +386,11 @@
 											"referenceName": "binary_csv",
 											"type": "DatasetReference",
 											"parameters": {
-												"container": "source"
+												"container": "source",
+												"folder": {
+													"value": "@activity('read_table_deatils').output.firstRow.source_path",
+													"type": "Expression"
+												}
 											}
 										}
 									]
