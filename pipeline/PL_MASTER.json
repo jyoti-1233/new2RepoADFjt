@@ -18,7 +18,10 @@
 					"waitOnCompletion": true,
 					"parameters": {
 						"source_system": "neon_postgres",
-						"pipline_run_id": "@pipeline().RunId"
+						"pipline_run_id": {
+							"value": "@pipeline().RunId",
+							"type": "Expression"
+						}
 					}
 				}
 			},
@@ -38,7 +41,10 @@
 					"waitOnCompletion": true,
 					"parameters": {
 						"source_system": "adls_csv",
-						"pipline_run_id": "@pipeline().RunId"
+						"pipline_run_id": {
+							"value": "@pipeline().RunId",
+							"type": "Expression"
+						}
 					}
 				}
 			},
@@ -70,7 +76,10 @@
 					},
 					"waitOnCompletion": true,
 					"parameters": {
-						"Master_run_id": "@pipeline().RunId"
+						"Master_run_id": {
+							"value": "@pipeline().RunId",
+							"type": "Expression"
+						}
 					}
 				}
 			}
