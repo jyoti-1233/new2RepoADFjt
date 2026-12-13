@@ -247,7 +247,7 @@
 						{
 							"type": "Query",
 							"text": {
-								"value": "INSERT INTO [ctrl].[audit_log]\n(\n    adf_run_id,\n    table_id,\n    stage,\n    status,\n    start_time\n)\nVALUES\n(\n    '@{pipeline().parameters.Master_run_id}',\n    @{item().table_id},\n    'source_to_silver',\n    'FAILED',\n    SYSDATETIME()\n);",
+								"value": "UPDATE [ctrl].[audit_log]\nSET\n    status = 'SUCCESS',\n    records_written = @{activity('bronze to silver').output.runOutput},\n    end_time = SYSUTCDATETIME()\nWHERE\n    adf_run_id = '@{pipeline().parameters.Master_run_id}'\n    AND table_id = '@{pipeline().parameters.table_id}';\n\n\n",
 								"type": "Expression"
 							}
 						}
