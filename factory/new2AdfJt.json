@@ -1,6 +1,12 @@
 {
 	"name": "new2AdfJt",
 	"properties": {
+		"globalParameters": {
+			"email_receipient": {
+				"type": "string",
+				"value": "DEV"
+			}
+		},
 		"trustModeClaimForMi": {
 			"value": "Disabled",
 			"editable": true,
