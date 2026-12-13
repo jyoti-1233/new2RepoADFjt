@@ -253,7 +253,7 @@
 							"typeProperties": {
 								"variableName": "watermark",
 								"value": {
-									"value": "@activity('read_table_deatils').output.firstRow.watermark_value",
+									"value": "@activity('lookup1').output.firstRow.watermark_value",
 									"type": "Expression"
 								}
 							}
